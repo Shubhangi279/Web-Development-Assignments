@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Temperature Converter</title>
+    <link rel="stylesheet" href="style.css">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+
+<body>
+    <main class="app">
+        <header class="header">
+            <div class="logo">&deg;</div>
+            <div>
+                <p class="eyebrow">QUICK CONVERSION TOOL</p>
+                <h1>Temperature Converter</h1>
+                <p class="subtitle">Convert Celsius into Kelvin and Fahrenheit.</p>
+            </div>
+        </header>
+
+        <div class="content">
+            <section class="card converter">
+                <h2>Enter temperature</h2>
+                <p class="muted">Enter a valid number, then calculate the conversions.</p>
+
+                <form id="converterForm" novalidate>
+                    <label for="tempInput">Temperature in Celsius (&deg;C)</label>
+                    <div class="input-row">
+                        <input id="tempInput" type="number" step="any" value="100" placeholder="e.g. 25" required>
+                        <span class="unit">&deg;C</span>
+                    </div>
+
+                    <div class="button-row">
+                        <button type="submit">Calculate <span>&rarr;</span></button>
+                        <button type="button" id="resetBtn" class="reset">Reset example</button>
+                    </div>
+
+                    <p id="error" class="error" aria-live="polite"></p>
+                </form>
+
+                <div class="formula">
+                    <strong>Formulas</strong>
+                    <span>Kelvin = Celsius + 273.15</span>
+                    <span>Fahrenheit = (Celsius &times; 9/5) + 32</span>
+                </div>
+            </section>
+
+            <section class="card results">
+                <div class="results-head">
+                    <div>
+                        <h2>Converted temperatures</h2>
+                        <p class="muted">Results update after calculation</p>
+                    </div>
+                    <span class="valid-badge">&#10003; Validation on</span>
+                </div>
+
+                <div class="result-grid">
+                    <article class="result-card kelvin">
+                        <span class="result-label">Temperature in Kelvin</span>
+                        <strong id="kelvinValue">373.15</strong>
+                        <span class="unit-label">K</span>
+                    </article>
+
+                    <article class="result-card fahrenheit">
+                        <span class="result-label">Temperature in Fahrenheit</span>
+                        <strong id="fahrenheitValue">212.00</strong>
+                        <span class="unit-label">&deg;F</span>
+                    </article>
+                </div>
+
+                <div class="chart-box">
+                    <div class="chart-heading">
+                        <h3>Temperature comparison</h3>
+                        <span>Converted values</span>
+                    </div>
+                    <canvas id="temperatureChart" aria-label="Bar graph comparing Celsius, Kelvin and Fahrenheit"></canvas>
+                    <p class="chart-note">The graph compares the numeric values on a shared scale.</p>
+                </div>
+
+                <p id="status" class="status">Conversion complete. Your input is valid.</p>
+            </section>
+        </div>
+
+        <footer>Built with HTML, CSS &amp; JavaScript</footer>
+    </main>
+
+    <script src="script.js"></script>
+</body>
+</html>

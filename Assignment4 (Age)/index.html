@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Age Calculator</title>
+  <link rel="stylesheet" href="style.css">
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+<body>
+  <main class="app">
+    <header class="header">
+      <div class="logo" aria-hidden="true">⌁</div>
+      <div>
+        <p class="eyebrow">PERSONAL DATE TOOL</p>
+        <h1>Age Calculator</h1>
+        <p class="subtitle">Enter your date of birth to calculate your exact age.</p>
+      </div>
+    </header>
+
+    <div class="layout">
+      <section class="card input-card">
+        <h2>Date of birth</h2>
+        <p class="muted">Choose your birth date using the calendar.</p>
+        <form id="ageForm" novalidate>
+          <label for="birthDate">Date</label>
+          <input id="birthDate" type="date" value="2000-12-20" required>
+          <button type="submit">Calculate age <span>→</span></button>
+          <button type="button" id="resetBtn" class="reset">Reset example date</button>
+          <p id="error" class="error" role="alert" aria-live="polite"></p>
+        </form>
+        <div class="hint">
+          <strong>How it works</strong>
+          <span>Age is calculated using the current date, accounting for whether your birthday has occurred this year.</span>
+        </div>
+      </section>
+
+      <section class="card result-card">
+        <div class="result-heading">
+          <div><h2>Your age</h2><p class="muted">Calculated from your selected birth date</p></div>
+          <span class="badge">LIVE RESULT</span>
+        </div>
+        <div class="age-display">
+          <span class="age-label">Age in years</span>
+          <strong id="ageYears">25</strong>
+          <span class="years-word">years old</span>
+        </div>
+        <div class="details">
+          <div><span>Months</span><strong id="ageMonths">9</strong></div>
+          <div><span>Days</span><strong id="ageDays">21</strong></div>
+          <div><span>Total days lived</span><strong id="totalDays">9,400+</strong></div>
+        </div>
+        <div class="chart-card">
+          <div class="chart-heading"><h3>Age breakdown</h3><span>Years · months · days</span></div>
+          <canvas id="ageChart" aria-label="Bar graph showing age in years, months, and remaining days"></canvas>
+          <p class="chart-note">The graph shows completed years, remaining months, and remaining days.</p>
+        </div>
+        <p id="status" class="status">Age calculated successfully.</p>
+      </section>
+    </div>
+    <footer>Built with HTML, CSS & JavaScript</footer>
+  </main>
+  <script src="script.js"></script>
+</body>
+</html>

@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Fake Store - Categories</title>
+    <style>
+        body 
+        { 
+            font-family: Arial, sans-serif; 
+            margin: 20px; 
+        }
+        
+        .container 
+        { 
+            display: flex; 
+            gap: 20px; 
+            align-items: flex-start; 
+        }
+
+        /* left box : categories */
+        #categories 
+        {
+            width: 220px;
+            border: 2px solid #333;
+            border-radius: 12px;
+            padding: 10px;
+        }
+
+        #categories button 
+        {
+            display: block;
+            width: 100%;
+            margin: 6px 0;
+            padding: 8px;
+            cursor: pointer;
+            text-transform: capitalize;
+        }
+
+        /* right side : product cards */
+        #products 
+        {
+            flex: 1;
+            display: flex;
+            flex-wrap: wrap;
+            gap: 15px;
+        }
+
+        .card 
+        {
+            width: 220px;
+            border: 2px solid #333;
+            border-radius: 12px;
+            padding: 10px;
+            text-align: center;
+        }
+
+        .card img 
+        { 
+            height: 120px; 
+            max-width: 100%; 
+            object-fit: contain; 
+        }
+
+        .card h4 
+        { 
+            font-size: 14px; 
+            margin: 8px 0; 
+        }
+        
+    </style>
+</head>
+<body>
+
+    <h2>Products by Category</h2>
+
+    <div class="container">
+        <div id="categories">Loading categories...</div>
+        <div id="products"></div>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/axios/dist/axios.min.js"></script>
+
+    <script>
+        const catBox = document.getElementById('categories');
+        const prodBox = document.getElementById('products');
+
+        // 1) get all categories -> https://fakestoreapi.com/products/categories
+        axios.get('https://fakestoreapi.com/products/categories')
+            .then(res => {
+                console.log(res.data);   // ["electronics","jewelery","men's clothing","women's clothing"]
+
+                catBox.innerHTML = '';
+                res.data.forEach(cat => {
+                    let btn = document.createElement('button');
+                    btn.innerText = cat;
+                    btn.onclick = function () {
+                        getProducts(cat);
+                    };
+                    catBox.appendChild(btn);
+                });
+            })
+            .catch(err => {
+                console.log(err);
+                catBox.innerHTML = 'API FAILED';
+            });
+
+        // 2) get products of the clicked category
+        //    -> https://fakestoreapi.com/products/category/electronics
+        function getProducts(category) {
+            prodBox.innerHTML = 'Loading...';
+
+            axios.get('https://fakestoreapi.com/products/category/' + category)
+                .then(res => {
+                    console.log(res.data);
+
+                    prodBox.innerHTML = '';
+                    res.data.forEach(p => {
+                        prodBox.innerHTML += `
+                            <div class="card">
+                                <img src="${p.image}" />
+                                <h4>${p.title}</h4>
+                                <h3>$${p.price}</h3>
+                                <button>Add to Cart</button>
+                            </div>
+                        `;
+                    });
+                })
+                .catch(err => {
+                    console.log(err);
+                    prodBox.innerHTML = 'API FAILED';
+                });
+        }
+    </script>
+
+</body>
+</html>

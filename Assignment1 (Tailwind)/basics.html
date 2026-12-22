@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title> Part1 </title>
+    <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
+</head>
+
+<body class="bg-gray-100 text-gray-800">
+    <div class="max-w-4xl mx-auto p-6 space-y-12">
+
+        <!--Simple Heading-->
+        <section><h1 class="mt-10 text-5xl font-bold text-center">Welcome Tailwind</h1></section>
+
+        <!--Colored Paragraph-->
+        <section><p class="text-gray-500 text-xl max-w-2xl mx-auto text-center">Tailwind CSS is a utility-first frameworkthat lets you build modern designs directly in your HTML</p></section>
+
+        <!--Simple Button-->
+        <section><button class="bg-blue-500 text-white px-6 py-2 rounded-lg hover:bg-blue-700">Click Here</button></section>
+
+        <!--Button Collection-->
+        <section class="flex flex-wrap gap-3">
+            <button class="bg-blue-500 hover:bg-blue-600 text-white px-5 py-2 rounded">Primary</button>
+            <button class="bg-green-500 hover:bg-green-600 text-white px-5 py-2 rounded">Success</button>
+            <button class="bg-yellow-500 hover:bg-yellow-600 text-white px-5 py-2 rounded">Warning</button>
+            <button class="bg-red-500 hover:bg-red-600 text-white px-5 py-2 rounded">Danger</button>
+        </section>
+
+        <!--Profile Card-->
+        <section class="max-w-sm bg-white rounded-xl shadow-md p-6 text-center">
+            <h2 class="text-xl font-bold">Yash Mahajan</h2>
+            <h3 class="text-blue-500 font-medium">Web Developer</h3>
+            <p class="text-gray-600 my-3">Passionate about building clean and responsive websites.</p>
+            <button class="bg-blue-500 hover:bg-blue-700 text-white px-4 py-2 rounded">View Profile</button>
+        </section>
+
+        <!--Image Card-->
+        <section class="max-w-sm bg-white rounded-xl shadow-md overflow-hidden">
+            <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTABfaVjyWLf1c2mUgxrAk7wiWS-EEeBKHcYYxOhTS3nw&s=10" alt="">
+                 <div class="p-5">
+                    <h2 class="text-xl font-bold mb-2">Phoenix</h2>
+                    <p class="text-gray-600 mb-4">A symbol of strength and power.</p>
+                    <button class="bg-blue-500 hover:bg-blue-700 text-white px-4 py-2 rounded">Read More</button>
+                </div>
+        </section>
+
+        <!--Alert Messages-->
+        <section class="space-y-3">
+            <div class="bg-green-100 border border-green-400 text-green-800 p-4 rounded">Success: Your changes were saved.</div>
+            <div class="bg-yellow-100 border border-yellow-400 text-yellow-800 p-4 rounded">Warning: Check your input.</div>
+            <div class="bg-red-100 border border-red-400 text-red-800 p-4 rounded">Error: Something went wrong.</div>
+            <div class="bg-blue-100 border border-blue-400 text-blue-800 p-4 rounded">Info: A new update is available.</div>
+        </section>
+
+        <!--Badge Collection-->
+        <section class="flex flex-wrap gap-2">
+            <span class="bg-orange-100 text-orange-700 px-3 py-1 rounded-full text-sm font-medium">HTML</span>
+            <span class="bg-blue-100 text-blue-700 px-3 py-1 rounded-full text-sm font-medium">CSS</span>
+            <span class="bg-yellow-100 text-yellow-700 px-3 py-1 rounded-full text-sm font-medium">JavaScript</span>
+            <span class="bg-cyan-100 text-cyan-700 px-3 py-1 rounded-full text-sm font-medium">React</span>
+            <span class="bg-green-100 text-green-700 px-3 py-1 rounded-full text-sm font-medium">Node.js</span>
+            <span class="bg-indigo-100 text-indigo-700 px-3 py-1 rounded-full text-sm font-medium">Python</span>
+        </section>
+
+        <!--Pricing Card-->
+        <section class="max-w-xs bg-white rounded-xl shadow-lg p-6 text-center">
+            <h2 class="text-2xl font-bold">Basic</h2>
+            <p class="text-4xl font-bold text-blue-500 my-3">₹999</p>
+            <p class="text-gray-500 mb-4">1 Month</p>
+            <ul class="space-y-2 mb-5 text-gray-700"><li>5 Projects</li><li>Support</li></ul>
+            <button class="w-full bg-blue-500 hover:bg-blue-700 text-white py-2 rounded">Buy Now</button>
+        </section>
+
+        <!--Login Form-->
+        <section class="max-w-sm bg-white rounded-xl shadow-md p-6 space-y-4">
+            <h2 class="text-2xl font-bold text-center">Login</h2>
+            <input type="email" placeholder="Email" class="w-full border border-gray-300 rounded px-3 py-2 focus:outline-none focus:ring-2 focus:ring-blue-400">
+            <input type="password" placeholder="Password" class="w-full border border-gray-300 rounded px-3 py-2 focus:outline-none focus:ring-2 focus:ring-blue-400">
+            <label class="flex items-center gap-2 text-sm"><input type="checkbox"> Remember Me</label>
+            <button class="w-full bg-blue-500 hover:bg-blue-700 text-white py-2 rounded">Login</button>
+            <a href="#" class="block text-center text-sm text-blue-500 hover:underline">Forgot Password</a>
+        </section>
+    </div>
+</body>
+</html>

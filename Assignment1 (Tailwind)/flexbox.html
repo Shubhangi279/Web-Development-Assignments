@@ -1,0 +1,165 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Part 3</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+</head>
+
+<body class="bg-gray-100 text-gray-800">
+    <div class="p-6 space-y-12">
+
+        <!--Horizontal Menu-->
+        <section>
+            <ul class="flex gap-6 bg-white p-4 rounded shadow">
+                <li><a href="#" class="hover:text-blue-500">Home</a></li>
+                <li><a href="#" class="hover:text-blue-500">About</a></li>
+                <li><a href="#" class="hover:text-blue-500">Courses</a></li>
+                <li><a href="#" class="hover:text-blue-500">Contact</a></li>
+            </ul>
+        </section>
+
+        <!--Vertical Menu-->
+        <section>
+            <ul class="flex flex-col w-56 bg-gray-800 text-white rounded overflow-hidden">
+                <li><a href="#" class="block px-4 py-3 hover:bg-gray-700">Dashboard</a></li>
+                <li><a href="#" class="block px-4 py-3 hover:bg-gray-700">Users</a></li>
+                <li><a href="#" class="block px-4 py-3 hover:bg-gray-700">Courses</a></li>
+                <li><a href="#" class="block px-4 py-3 hover:bg-gray-700">Settings</a></li>
+                <li><a href="#" class="block px-4 py-3 hover:bg-gray-700">Logout</a></li>
+            </ul>
+        </section>
+
+        <!--Space Between-->
+        <section class="flex justify-between items-center bg-white p-4 rounded shadow">
+            <h1 class="text-xl font-bold">Infinitech</h1>
+            <button class="bg-blue-500 hover:bg-blue-700 text-white px-4 py-1 rounded">Login</button>
+        </section>
+
+        <!-- Three Equal Boxes-->
+        <section class="flex gap-4">
+            <div class="flex-1 bg-blue-400 text-white p-8 text-center rounded">Box 1</div>
+            <div class="flex-1 bg-green-400 text-white p-8 text-center rounded">Box 2</div>
+            <div class="flex-1 bg-red-400 text-white p-8 text-center rounded">Box 3</div>
+        </section>
+
+        <!--50-50 Layout-->
+        <section class="flex">
+            <div class="w-1/2 bg-blue-500 text-white p-10 text-center">Left Content</div>
+            <div class="w-1/2 bg-gray-700 text-white p-10 text-center">Right Content</div>
+        </section>
+
+        <!--70-30 Layout-->
+        <section class="flex">
+            <div class="w-[70%] bg-blue-500 text-white p-10 text-center">Main Content</div>
+            <div class="w-[30%] bg-gray-700 text-white p-10 text-center">Sidebar</div>
+        </section>
+
+        <!--Profile + Information-->
+        <section class="flex items-center gap-6 bg-white p-6 rounded shadow max-w-xl">
+            <img src="https://picsum.photos/150" alt="Profile" class="w-32 h-32 rounded-full object-cover">
+            <div>
+                <h2 class="text-xl font-bold">Yash Mahajan</h2>
+                <p class="text-blue-500">Web Developer</p>
+                <p class="text-gray-600 mt-2">abc@example.com<br>Mumbai, India</p>
+            </div>
+        </section>
+
+        <!--Card Row-->
+        <section class="flex gap-4">
+            <div class="flex-1 bg-white p-6 rounded shadow text-center">Card 1</div>
+            <div class="flex-1 bg-white p-6 rounded shadow text-center">Card 2</div>
+            <div class="flex-1 bg-white p-6 rounded shadow text-center">Card 3</div>
+            <div class="flex-1 bg-white p-6 rounded shadow text-center">Card 4</div>
+        </section>
+
+        <!--Navbar-->
+        <section>
+            <nav class="flex justify-between items-center bg-gray-900 text-white px-6 py-4 rounded">
+                <div class="text-xl font-bold">Logo</div>
+                    <ul class="flex gap-6">
+                        <li><a href="#" class="hover:text-blue-400">Home</a></li>
+                        <li><a href="#" class="hover:text-blue-400">About</a></li>
+                        <li><a href="#" class="hover:text-blue-400">Courses</a></li>
+                        <li><a href="#" class="hover:text-blue-400">Contact</a></li>
+                    </ul>
+                <button class="bg-blue-500 hover:bg-blue-600 px-4 py-1 rounded">Login</button>
+            </nav>
+        </section>
+
+        <!--Responsive Navbar (resize the browser to test)-->
+        <section>
+            <nav class="flex justify-between items-center bg-gray-900 text-white px-6 py-4 rounded">
+                <div class="text-xl font-bold">Logo</div>
+                    <ul class="hidden md:flex gap-6">
+                        <li><a href="#" class="hover:text-blue-400">Home</a></li>
+                        <li><a href="#" class="hover:text-blue-400">About</a></li>
+                        <li><a href="#" class="hover:text-blue-400">Courses</a></li>
+                        <li><a href="#" class="hover:text-blue-400">Contact</a></li>
+                        <li><a href="#" class="hover:text-blue-400">Login</a></li>
+                    </ul>
+                <button class="md:hidden text-2xl">&#9776;</button>
+            </nav>
+        </section>
+
+        <!--Center Login Box (fills the screen)-->
+        <section class="h-screen flex justify-center items-center bg-gray-200">
+            <form class="bg-white p-8 rounded-xl shadow-md w-80 space-y-4">
+                <h2 class="text-2xl font-bold text-center">Login</h2>
+                <input type="email" placeholder="Email" class="w-full border rounded px-3 py-2">
+                <input type="password" placeholder="Password" class="w-full border rounded px-3 py-2">
+                <button type="button" class="w-full bg-blue-500 hover:bg-blue-700 text-white py-2 rounded">Login</button>
+            </form>
+        </section>
+
+        <!--Card With Bottom Button-->
+        <section class="flex gap-4">
+            <div class="w-64 flex flex-col bg-white p-5 rounded shadow">
+                <h2 class="font-bold text-lg">Product A</h2>
+                <p class="text-gray-600 mb-4">Short description.</p>
+                <button class="mt-auto bg-blue-500 hover:bg-blue-700 text-white py-2 rounded">Buy Now</button>
+            </div>
+            <div class="w-64 flex flex-col bg-white p-5 rounded shadow">
+                <h2 class="font-bold text-lg">Product B</h2>
+                <p class="text-gray-600 mb-4">A much longer description that takes up several lines so this card becomes taller. The button still stays at the bottom of the card.</p>
+                <button class="mt-auto bg-blue-500 hover:bg-blue-700 text-white py-2 rounded">Buy Now</button>
+            </div>
+        </section>
+
+        <!--Sidebar Layout-->
+        <section class="flex h-64 rounded overflow-hidden">
+            <aside class="w-[250px] bg-gray-800 text-white p-4">Sidebar (250px)</aside>
+            <main class="flex-1 bg-white p-4">Main content takes the remaining space.</main>
+        </section>
+
+        <!--Dashboard Header-->
+        <section>
+            <div class="flex justify-between items-center mb-4">
+                <h1 class="text-2xl font-bold">Dashboard</h1>
+                <span class="font-medium">Admin</span>
+            </div>
+            <div class="flex gap-4">
+                <div class="flex-1 bg-white p-5 rounded shadow text-center"><p class="text-gray-500">Users</p><p class="text-2xl font-bold">1,240</p></div>
+                <div class="flex-1 bg-white p-5 rounded shadow text-center"><p class="text-gray-500">Revenue</p><p class="text-2xl font-bold">₹52,000</p></div>
+                <div class="flex-1 bg-white p-5 rounded shadow text-center"><p class="text-gray-500">Orders</p><p class="text-2xl font-bold">320</p></div>
+                <div class="flex-1 bg-white p-5 rounded shadow text-center"><p class="text-gray-500">Products</p><p class="text-2xl font-bold">85</p></div>
+            </div>
+        </section>
+
+        <!--Flex Wrap-->
+        <section class="flex flex-wrap gap-4">
+            <div class="w-48 bg-white p-4 rounded shadow text-center">Product 1</div>
+            <div class="w-48 bg-white p-4 rounded shadow text-center">Product 2</div>
+            <div class="w-48 bg-white p-4 rounded shadow text-center">Product 3</div>
+            <div class="w-48 bg-white p-4 rounded shadow text-center">Product 4</div>
+            <div class="w-48 bg-white p-4 rounded shadow text-center">Product 5</div>
+            <div class="w-48 bg-white p-4 rounded shadow text-center">Product 6</div>   
+            <div class="w-48 bg-white p-4 rounded shadow text-center">Product 7</div>
+            <div class="w-48 bg-white p-4 rounded shadow text-center">Product 8</div>
+        </section>
+
+    </div>
+</body>
+</html>

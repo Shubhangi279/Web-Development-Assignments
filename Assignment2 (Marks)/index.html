@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Student Marks Calculator</title>
+  <link rel="stylesheet" href="style.css" />
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+<body>
+  <main class="app">
+    <header class="hero">
+      <div>
+        <p class="eyebrow">STUDENT DASHBOARD</p>
+        <h1>Marks Calculator</h1>
+        <p class="subtitle">Enter your subject marks and calculate your result.</p>
+      </div>
+      <div class="hero-icon" aria-hidden="true">✦</div>
+    </header>
+
+    <section class="layout">
+      <section class="panel form-panel">
+        <h2>Your marks</h2>
+        <p class="muted">Each subject is out of 100. Passing mark: 35.</p>
+        <form id="marksForm" novalidate>
+          <label class="subject-card">
+            <span class="subject-symbol physics">P</span>
+            <span class="subject-info"><strong>Physics</strong><small>Maximum 100</small></span>
+            <input id="physics" name="physics" type="number" min="0" max="100" step="1" value="89" placeholder="Marks" required />
+          </label>
+          <label class="subject-card">
+            <span class="subject-symbol chemistry">C</span>
+            <span class="subject-info"><strong>Chemistry</strong><small>Maximum 100</small></span>
+            <input id="chemistry" name="chemistry" type="number" min="0" max="100" step="1" value="98" placeholder="Marks" required />
+          </label>
+          <label class="subject-card">
+            <span class="subject-symbol maths">M</span>
+            <span class="subject-info"><strong>Maths</strong><small>Maximum 100</small></span>
+            <input id="maths" name="maths" type="number" min="0" max="100" step="1" value="87" placeholder="Marks" required />
+          </label>
+          <button type="submit" class="calculate-btn">Calculate result <span>→</span></button>
+          <button type="button" id="resetBtn" class="reset-btn">Reset to example marks</button>
+          <p id="errorMessage" class="error" role="alert" aria-live="polite"></p>
+        </form>
+      </section>
+
+      <section class="panel result-panel">
+        <div class="section-heading">
+          <div><h2>Your result</h2><p class="muted">Summary based on your entries</p></div>
+          <span id="statusBadge" class="badge">PASS</span>
+        </div>
+        <div class="stats">
+          <div class="stat-card"><span>Total marks</span><strong id="total">274</strong><small>out of 300</small></div>
+          <div class="stat-card"><span>Percentage</span><strong id="percentage">91.33%</strong><small>overall score</small></div>
+          <div class="stat-card"><span>Average</span><strong id="average">91.33</strong><small>per subject</small></div>
+        </div>
+        <div class="chart-wrap">
+          <div class="chart-title"><h3>Marks by subject</h3><span>Out of 100</span></div>
+          <canvas id="marksChart" aria-label="Bar graph comparing marks in Physics, Chemistry, and Maths"></canvas>
+        </div>
+        <p id="resultMessage" class="result-message">Great work! You passed all subjects.</p>
+      </section>
+    </section>
+    <footer>Made with HTML, CSS & JavaScript · Results update when you calculate.</footer>
+  </main>
+  <script src="script.js"></script>
+</body>
+</html>
